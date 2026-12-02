@@ -126,6 +126,26 @@ main {
 .changelogPanel {
   text-align: left;
   padding-left: 30px;
+  padding-right: 30px;
+}
+
+/* 公式サイトギャラリー */
+.gallery {
+  display: flex;
+  gap: 20px;
+  justify-content: center;
+  flex-wrap: wrap;
+  overflow-x: auto;
+  white-space: nowrap;
+}
+
+.gallery img {
+  height: 250px;
+  width: auto;
+
+  border-radius: 12px;
+
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
 }
 
 /* スマホ */

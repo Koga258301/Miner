@@ -177,6 +177,8 @@ let investigationUsed = false;
 let lastRoundDeliveries = [];
 let investigationText = "";
 
+let finalMemberList = "";
+
 function showPlayerNameInputs() {
   let html = "<h3>プレイヤー名設定</h3>";
 
@@ -346,7 +348,7 @@ function mining() {
   // document.getElementById("mineButton").style.display = "none";
 
   miningPlayers = selectedPlayers;
-
+  console.log(finalMemberList);
   determineAccident();
   console.log(accidentType);
   miningIndex = 0;
@@ -652,6 +654,8 @@ function endMeeting() {
 
   clearInterval(meetingTimer);
 
+  investigationText = "";
+
   document.getElementById("meetingDisplay").innerHTML =
     "<h2>リーダーは採掘メンバーを選出してください</h2>";
   showSelectionButton();
@@ -863,13 +867,13 @@ function finishSelection() {
 }
 
 function showFinalMembers() {
-  let memberList = "";
+  finalMemberList = "";
 
   for (let i = 0; i < players.length; i++) {
     let checkbox = document.getElementById("p" + i);
 
     if (checkbox.checked) {
-      memberList += players[i].name + "<br>";
+      finalMemberList += players[i].name + "<br>";
     }
   }
 
@@ -877,7 +881,7 @@ function showFinalMembers() {
 
   document.getElementById("accompliceDisplay").innerHTML =
     "<h3>最終採掘メンバー</h3>" +
-    memberList +
+    finalMemberList +
     "<br><br>" +
     "<button onclick='mining()'>" +
     "採掘開始" +
@@ -901,6 +905,9 @@ function showMiningPlayer() {
   }
 
   document.getElementById("result").innerHTML =
+    "<h3>今回の採掘メンバー</h3>" +
+    finalMemberList +
+    "<br>" +
     "<h2>" +
     player.name +
     "の採掘</h2>" +
