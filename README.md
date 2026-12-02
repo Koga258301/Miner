@@ -1,1 +1,1 @@
-# Miner Ver0.4.0
+# Miner Ver1.0.0
